@@ -3,7 +3,23 @@ from django.http import JsonResponse
 from django.contrib.auth import authenticate, login, logout
 from django.views.decorators.csrf import csrf_exempt
 
-# ... (tus funciones de login y logout que ya tienes) ...
+@csrf_exempt
+def login_user(request):
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+        user = authenticate(username=username, password=password)
+        if user is not None:
+            login(request, user)
+            return JsonResponse({"userName": username, "status": "Authenticated"})
+        else:
+            return JsonResponse({"status": "Failed", "message": "Invalid credentials"})
+    return JsonResponse({"status": "Failed", "message": "Only POST allowed"})
+
+@csrf_exempt
+def logout_user(request):
+    logout(request)
+    return JsonResponse({"userName": ""})
 
 def get_dealers(request):
     try:
