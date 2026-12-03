@@ -5,8 +5,8 @@ const Register = () => {
     username: '',
     firstName: '',
     lastName: '',
-    password: '',
-    confirmPassword: ''
+    email: '',
+    password: ''
   });
 
   const handleChange = (e) => {
@@ -19,12 +19,11 @@ const Register = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Registro:', formData);
-    // Aquí iría la llamada al backend
   };
 
   return (
     <div className="container mt-5">
-      <h2>Registro</h2>
+      <h2>Sign Up</h2>
       <form onSubmit={handleSubmit}>
         <div className="mb-3">
           <label>Username</label>
@@ -39,14 +38,14 @@ const Register = () => {
           <input type="text" name="lastName" className="form-control" onChange={handleChange} required />
         </div>
         <div className="mb-3">
+          <label>Email</label>
+          <input type="email" name="email" className="form-control" onChange={handleChange} required />
+        </div>
+        <div className="mb-3">
           <label>Password</label>
           <input type="password" name="password" className="form-control" onChange={handleChange} required />
         </div>
-        <div className="mb-3">
-          <label>Confirm Password</label>
-          <input type="password" name="confirmPassword" className="form-control" onChange={handleChange} required />
-        </div>
-        <button type="submit" className="btn btn-primary">Registrarse</button>
+        <button type="submit" className="btn btn-primary">Register</button>
       </form>
     </div>
   );
