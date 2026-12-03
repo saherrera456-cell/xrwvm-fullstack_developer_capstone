@@ -58,6 +58,13 @@ app.post('/insert_review', (req, res) => {
   res.json(newReview);
 });
 
+// Cars
+const cars_data = JSON.parse(fs.readFileSync("./data/car_records.json", 'utf8'));
+
+app.get('/fetchCars', (req, res) => {
+  res.json(cars_data);
+});
+
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
 });
